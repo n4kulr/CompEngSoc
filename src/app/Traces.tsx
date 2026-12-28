@@ -3,7 +3,7 @@ const range=(n:number)=>Array.from({length:n},(_,i)=>i);
 // A 16-cycle window of a synchronous binary counter. Each clock pulse moves the
 // waveform on by one cycle, so it only animates when someone presses the button.
 export default function Traces({count}:{count:number}){
- return <svg className="traces" viewBox="0 0 1280 640" preserveAspectRatio="none" aria-hidden="true">
+ return <svg className="traces" viewBox="0 0 1280 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  {/* Offset 0 and -1280 look identical, so the 15 to 0 rollover jumps unseen. */}
  <g className={count===0?"stream wrapAround":"stream"} style={{transform:`translateX(${-80*count}px)`}}>
  {[0,1280].map(offset=><g transform={"translate("+offset+")"} key={offset}>

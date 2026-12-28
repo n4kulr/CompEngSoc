@@ -4,6 +4,7 @@ import Link from "next/link";
 import Traces from "./Traces";
 import Board,{BOARDS} from "./Board";
 import PulseLens from "./PulseLens";
+import PullOut from "./PullOut";
 
 export default function Counter({discord,debug}:{discord:string;debug:boolean}){
  const [count,setCount]=useState(3);
@@ -29,10 +30,10 @@ export default function Counter({discord,debug}:{discord:string;debug:boolean}){
      <Link className="btn line" href="/events">See events</Link>
     </div>
    </div>
-   <div>
+   <PullOut>
     <Board key={pick} version={BOARDS[pick]} count={count} onPulse={()=>setCount(n=>(n+1)%16)}/>
     <output className="sr-only">{count.toString(2).padStart(4,"0")} = {count}</output>
-   </div>
+   </PullOut>
   </div>
  </section>
  {debug&&<div className="boardPick" role="group" aria-label="Board version">
