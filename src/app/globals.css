@@ -64,6 +64,10 @@
      identity); solid hairline strokes, never a glow source. */
   --color-copper: #ab85c9;
 
+  /* Paper — the light band ground. LED yellow — lit LEDs and social events. */
+  --color-paper: #f6f1e9;
+  --color-led: #ffe15a;
+
   /* Radius — exactly three values site-wide (docs/clean-code.md §6.2) */
   --radius-control: 6px;
   --radius-panel: 12px;

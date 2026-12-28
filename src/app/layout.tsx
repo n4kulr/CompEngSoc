@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { tokens } from "@/lib/design-tokens";
 import { ViewTransitions } from "next-view-transitions";
-import "./globals.css"; import "./bench.css";
+import "./globals.css";
+import "./site.css";
 import Nav from "@/components/ui/Nav";
-import CircuitField from "./CircuitField"; import SiteFooter from "@/components/ui/SiteFooter";
+import SiteFooter from "@/components/ui/SiteFooter";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 
 import { DuotoneDefs } from "@/components/ui/DuotoneDefs";
@@ -65,12 +66,12 @@ export default function RootLayout({
         lang="en"
         className={`${clashDisplay.variable} ${switzer.variable} ${jetbrainsMono.variable} h-full antialiased`}
       >
-        <body className="min-h-full flex flex-col bg-base text-ink font-body">
+        <body className="min-h-full site flex flex-col bg-base text-ink font-body">
           
           {/* Off-DOM SVG duotone filter defs referenced by .duotone-* utilities. */}
           <DuotoneDefs />
           <SmoothScrollProvider>
-            <CircuitField /><Nav />
+            <Nav />
             {children}
             <SiteFooter />
           </SmoothScrollProvider>

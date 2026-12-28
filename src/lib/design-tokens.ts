@@ -35,5 +35,8 @@ export const tokens = {
   slateSoft: "#b6a7eb",
   // Material exception — printed-copper Trace colour (TraceWire/vias only).
   copper: "#ab85c9",
+  // Light band ground, and the lit-LED yellow.
+  paper: "#f6f1e9",
+  led: "#ffe15a",
 } as const;
 

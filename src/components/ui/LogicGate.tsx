@@ -23,7 +23,6 @@ export default function LogicGate({page}:{page:string}){
  <g key={d} className={[a,b,result][i]?"high":"low"}>
  <path d={d} stroke="#37263f" strokeWidth="8" fill="none"/>
  <path d={d} stroke="currentColor" strokeWidth="4" fill="none"/>
- <path d={d} className="flow" fill="none" stroke="white" strokeWidth="3"/>
  </g>)}
  <g stroke="#35223e" fill="#e8cfff" strokeWidth="4">
  <path d={and?"M245 55H305A45 45 0 0 1 305 145H245Z":"M240 55Q279 100 240 145Q320 148 354 100Q320 52 240 55Z"}/>
@@ -34,8 +33,8 @@ export default function LogicGate({page}:{page:string}){
  <circle cx="528" cy="100" r="16" fill={result?"#ffe459":"#756482"}/>
  <path d="M518 98q1-7 9-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".65"/>
  </svg>
- <button aria-pressed={a} onClick={()=>setA(!a)}>A · {+a}</button>
- <button aria-pressed={b} onClick={()=>setB(!b)}>B · {+b}</button>
- <div><span>Toggle inputs A and B</span><output>{+a} {name} {+b} = {+result}</output></div>
+ <button style={{top:"25.5%"}} aria-label="Input A" aria-pressed={a} onClick={()=>setA(!a)}>{+a}</button>
+ <button style={{top:"74.5%"}} aria-label="Input B" aria-pressed={b} onClick={()=>setB(!b)}>{+b}</button>
+ <output className="sr-only">{+a} {name} {+b} = {+result}</output>
  </div>
 }

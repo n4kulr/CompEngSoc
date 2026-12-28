@@ -52,3 +52,18 @@ export function formatDateCompact(iso: string) {
 export function isUpcoming(iso: string) {
   return Date.parse(iso) >= Date.now();
 }
+
+/** "17" — the poster numeral on event cards. */
+export function formatDay(iso: string) {
+  return enAU(iso, { day: "numeric" });
+}
+
+/** "Sep" — sits beside the poster numeral. */
+export function formatMonth(iso: string) {
+  return enAU(iso, { month: "short" });
+}
+
+/** "5:30 pm" — event cards, where the date already gives the context. */
+export function formatClock(iso: string) {
+  return enAU(iso, { hour: "numeric", minute: "2-digit" });
+}

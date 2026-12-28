@@ -2,11 +2,9 @@ import { notFound } from "next/navigation";
 import { Link } from "next-view-transitions";
 import type { Metadata } from "next";
 import { getEventBySlug, getEventStaticParams } from "@/lib/content";
-import { formatDateLong, formatTime } from "@/lib/dates";
-import PageHeader from "@/components/ui/PageHeader";
-import { Container } from "@/components/ui/Container";
-import { ScrimPool } from "@/components/ui/ScrimPool";
-import { FIELD } from "@/lib/fieldRecipes";
+import { formatDateLong, formatDay, formatMonth, formatTime } from "@/lib/dates";
+import PostBody from "@/components/modules/PostBody";
+import { DuotoneImage } from "@/components/ui/DuotoneImage";
 
 export function generateStaticParams() {
   return getEventStaticParams();
@@ -32,79 +30,44 @@ export default async function EventDetailPage({
   const event = await getEventBySlug(slug);
   if (!event) notFound();
 
-  const date = formatDateLong(event.startDateTime);
-  const time = formatTime(event.startDateTime);
+  const { startDateTime: start } = event;
 
   return (
     <main>
-      <PageHeader
-        label={`// ${event.eventType.toUpperCase()}`}
-        title={event.title}
-        signal={{ ...FIELD.crimson, shape: "wave", opacity: 0.7, seed: 0 }}
-      />
-      {/* Calm body — the datasheet sits on a content-fitted pool over the shell. */}
-      <Container className="py-12">
-        <ScrimPool className="max-w-3xl space-y-8 p-6 sm:p-8">
-          <dl className="grid grid-cols-[max-content_1fr] gap-x-8 gap-y-3">
-            <dt className="font-mono text-mono-label uppercase text-ink-muted">
-              Date
-            </dt>
-            <dd className="font-mono text-mono-label text-ink">{date}</dd>
-            <dt className="font-mono text-mono-label uppercase text-ink-muted">
-              Time
-            </dt>
-            <dd className="font-mono text-mono-label text-ink">{time}</dd>
-            {event.location && (
-              <>
-                <dt className="font-mono text-mono-label uppercase text-ink-muted">
-                  Location
-                </dt>
-                <dd className="font-mono text-mono-label text-ink">
-                  {event.location}
-                </dd>
-              </>
+      <header className={`poster t-${event.eventType}`}>
+        <div className="wrap">
+          <Link href="/events" className="back">← Events</Link>
+          <div>
+            <h1>{event.title}</h1>
+            <div className="when" aria-hidden="true">
+              <p className="month">{formatMonth(start)}</p>
+              <p className="numeral">{formatDay(start)}</p>
+            </div>
+          </div>
+        </div>
+      </header>
+      <section className="band">
+        <div className="wrap detail">
+          <div>
+            {event.image?.asset?._ref && (
+              <DuotoneImage image={event.image} alt={event.title} duotone="none" aspectClass="aspect-[3/2]" width={1024} className="mb-8" />
             )}
-            {event.capacity && (
-              <>
-                <dt className="font-mono text-mono-label uppercase text-ink-muted">
-                  Capacity
-                </dt>
-                <dd className="font-mono text-mono-label text-ink">
-                  {event.capacity}
-                </dd>
-              </>
+            <p className="lede">{event.shortDescription ?? "More details soon."}</p>
+            {event.body && <div className="mt-8"><PostBody body={event.body} /></div>}
+          </div>
+          <div>
+            <dl className="facts">
+              <div><dt>Date</dt><dd>{formatDateLong(start)}</dd></div>
+              <div><dt>Time</dt><dd>{formatTime(start)}</dd></div>
+              {event.location && <div><dt>Location</dt><dd>{event.location}</dd></div>}
+              {event.capacity && <div><dt>Capacity</dt><dd>{event.capacity}</dd></div>}
+            </dl>
+            {event.ticketUrl && (
+              <a className="btn" href={event.ticketUrl} target="_blank" rel="noopener noreferrer">Get tickets</a>
             )}
-          </dl>
-
-          {event.shortDescription && (
-            <p className="max-w-[65ch] text-body text-ink-muted">{event.shortDescription}</p>
-          )}
-
-          {!event.body && (
-            <p className="font-mono text-mono-label text-ink-muted">
-              {"// full details published closer to the date"}
-            </p>
-          )}
-
-          {event.ticketUrl && (
-            <a
-              href={event.ticketUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block rounded-control bg-accent-gold px-6 py-3 font-body text-sm font-semibold text-ink-inverse shadow-ambient lift hover:bg-[color-mix(in_oklch,var(--color-accent-gold)_88%,white)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-gold"
-            >
-              Get tickets ↗
-            </a>
-          )}
-
-          <Link
-            href="/events"
-            className="inline-block font-mono text-mono-label uppercase text-ink-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-gold motion-reduce:transition-none"
-          >
-            ← All events
-          </Link>
-        </ScrimPool>
-      </Container>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

@@ -89,6 +89,8 @@ const NORMAL = [ // ≥ 4.5:1 — body/normal text
   ["crimson-soft", "base"], ["crimson-soft", "base-2"], ["crimson-soft", "field-crimson"],
   ["slate-soft", "base"], ["slate-soft", "field-slate"],
   ["ink-inverse", "accent-gold"],
+  ["ink-inverse", "paper"], ["purple", "paper"], ["paper", "purple"],
+  ["ink-inverse", "led"], ["purple", "accent-gold"], ["accent-gold", "base"],
 ];
 const LARGE = [ // ≥ 3:1 — large text / UI accents only
   ["accent-gold", "fill-crimson"],

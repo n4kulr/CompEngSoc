@@ -1,23 +1,25 @@
 "use client";
 import {useState} from "react";
+import Link from "next/link";
 import Traces from "./Traces";
 import Board from "./Board";
 
-export default function Counter(){
+export default function Counter({discord}:{discord:string}){
  const [count,setCount]=useState(3);
- const [paused,setPaused]=useState(false);
- const pulse=()=>setCount(n=>(n+1)%16);
- return <section id="counter" className={"experiment"+(paused?" paused":"")}>
- <Traces/>
- <div className="intro">
- <small>Bench Notes / Digital Logic</small>
- <h1>How far can<br/>you count on<br/><em>four LEDs?</em></h1>
- <p>Four lights, one push-button and a little binary arithmetic. Step through the count and watch what happens after fifteen.</p>
- <div className="tools"><a href="#note">Read the bench note ↓</a><button aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused?"Resume":"Pause"} traces</button></div>
- </div>
- <div className="demo">
- <button className="pcb" aria-label="Press the board clock" onClick={pulse}><Board count={count}/></button>
- <div className="readout"><div><small>Counter output</small><output>{count.toString(2).padStart(4,"0")} = {count}</output></div>
- <button onClick={pulse}>Pulse clock <span>+1</span></button></div>
- </div></section>
+ return <section className="hero">
+  <Traces count={count}/>
+  <div className="wrap">
+   <div>
+    <h1><span>UNSW</span> <span>Computer</span> <span>Engineering</span> <span>Society</span></h1>
+    <div className="btns">
+     <a className="btn" href={discord}>Join our Discord</a>
+     <Link className="btn line" href="/events">See events</Link>
+    </div>
+   </div>
+   <div>
+    <button className="pcb" aria-label="Pulse the counter clock" onClick={()=>setCount(n=>(n+1)%16)}><Board count={count}/></button>
+    <output className="count">{count.toString(2).padStart(4,"0")} = <b>{count}</b></output>
+   </div>
+  </div>
+ </section>
 }

@@ -14,7 +14,7 @@ export const sponsor = defineType({
       title: "Logo",
       type: "image",
       options: { hotspot: true },
-      description: "Prefer a transparent PNG/SVG that reads on a dark substrate.",
+      description: "Prefer a transparent PNG/SVG that reads on a light background.",
       fields: [{ name: "alt", type: "string", title: "Alt text", validation: (r) => r.required() }],
       validation: (r) => r.required(),
     }),
