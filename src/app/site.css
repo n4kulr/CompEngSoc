@@ -49,12 +49,10 @@
 .hero h1 span{display:block}
 .hero h1 span:first-child{color:var(--lilac)}
 .traces{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.2;mask-image:linear-gradient(90deg,#0002,#000 60%)}
-.lens{--r:185px;position:absolute;z-index:-1;left:calc(-1*var(--r));top:calc(-1*var(--r));width:calc(2*var(--r));height:calc(2*var(--r));overflow:hidden;pointer-events:none;color:#c089ff;opacity:0;transition:opacity .3s;transform:translate(var(--x,0px),var(--y,0px));will-change:transform;mask-image:radial-gradient(circle closest-side,#000,transparent)}
-.lens.on{opacity:.75}
-.lens svg{position:absolute;left:var(--r);top:var(--r);width:100cqw;height:max(100svh,700px);transform:translate(calc(-1*var(--x,0px)),calc(-1*var(--y,0px)))}
-.packet{stroke:#f4dcff;stroke-width:3;stroke-linecap:round;stroke-dasharray:24 1600;animation:transmit 10s linear infinite paused}
-.lens.on .packet{animation-play-state:running}
-@keyframes transmit{to{stroke-dashoffset:-1624}}
+.lens{--r:185px;position:absolute;z-index:-1;left:calc(-1*var(--r));top:calc(-1*var(--r));width:calc(2*var(--r));height:calc(2*var(--r));overflow:hidden;pointer-events:none;opacity:0;transition:opacity .3s;transform:translate(var(--x,0px),var(--y,0px));will-change:transform;mask-image:radial-gradient(circle closest-side,#000,transparent)}
+.lens.on{opacity:.9}
+.lens .traces{inset:auto;left:var(--r);top:var(--r);width:var(--w,100vw);height:var(--h,100vh);opacity:1;mask-image:none;transform:translate(calc(-1*var(--x,0px)),calc(-1*var(--y,0px)))}
+.lens [stroke-dasharray]{display:none}
 .stream{transition:transform .45s var(--ease-out)}
 .stream.wrapAround{transition:none}
 .pcb{width:100%;display:block;cursor:pointer;border-radius:12px}
@@ -223,4 +221,4 @@ li:first-child>.res{padding-top:4px}
  .shelf h2{margin-bottom:10px}
 }
 @media(max-width:560px){.team{grid-template-columns:1fr}.hero .btn{flex:1 1 auto;padding-inline:18px}.foot ul{column-gap:18px}.foot li a{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.packet{display:none}.stream,.ev,.btn{transition:none}.ev:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.stream,.ev,.btn{transition:none}.ev:hover{transform:none}}

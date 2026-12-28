@@ -3,13 +3,13 @@ import {useState} from "react";
 import Link from "next/link";
 import Traces from "./Traces";
 import Board from "./Board";
-import CircuitLens from "./CircuitLens";
+import PulseLens from "./PulseLens";
 
 export default function Counter({discord}:{discord:string}){
  const [count,setCount]=useState(3);
  return <section className="hero">
   <Traces count={count}/>
-  <CircuitLens/>
+  <PulseLens count={count}/>
   <div className="wrap">
    <div>
     <h1><span>UNSW</span> <span>Computer</span> <span>Engineering</span> <span>Society</span></h1>
