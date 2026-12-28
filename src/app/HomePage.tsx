@@ -40,7 +40,6 @@ export default async function HomePage({debug=false}:{debug?:boolean}){
   </div></section>}
 
   <section id="contact" className="band purple cta">
-   <Photo name="jeopardy-group" className="crowd" widths={[640,1280,2000]} sizes="100vw" alt="Members lined up after Jeopardy night, holding prizes and the society's sign"/>
    <div className="wrap">
    <h2>Join us</h2>
    <div className="btns">

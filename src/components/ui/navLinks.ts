@@ -2,6 +2,7 @@
 // mobile overlay so the two never drift.
 export const navLinks = [
   { href: "/events", label: "Events" },
+  { href: "/#merch", label: "Merch" },
   { href: "/sponsors", label: "Sponsors" },
   { href: "/academics", label: "Academics" },
   { href: "/blog", label: "Blog" },
