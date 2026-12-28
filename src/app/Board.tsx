@@ -1,6 +1,5 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
-import Image from "next/image";
+import {useEffect,useRef,useState,useSyncExternalStore} from "react";
 import Drawing from "./boards/Drawing";
 
 type Version="drawing"|"glossy"|"matte";
@@ -11,6 +10,15 @@ const SCENES={
  matte:()=>import("./boards/matte"),
 };
 type BoardScene=Awaited<ReturnType<Awaited<ReturnType<typeof SCENES.matte>>["createBoardScene"]>>;
+
+// Phones and tablets get a flat picture from straight above, and no 3D at all.
+// Keep in step with the same query in site.css.
+const FLAT="(max-width:820px),(hover:none)";
+function watchFlat(changed:()=>void){
+ const query=matchMedia(FLAT);
+ query.addEventListener("change",changed);
+ return ()=>query.removeEventListener("change",changed);
+}
 
 const REACH=80; // px outside the board where it starts to notice the pointer
 
@@ -42,8 +50,11 @@ function Model({name,count,scene}:{name:keyof typeof SCENES;count:number;scene:R
  const stage=useRef<HTMLSpanElement>(null);
  const latest=useRef(count);
  const [ready,setReady]=useState(false);
+ const flat=useSyncExternalStore(watchFlat,()=>matchMedia(FLAT).matches,()=>false);
 
  useEffect(()=>{
+  // Asked again here because `flat` is still false on the first pass after load.
+  if(flat||matchMedia(FLAT).matches) return;
   let gone=false;
   SCENES[name]().then(m=>gone?null:m.createBoardScene(stage.current!,latest.current)).then(made=>{
    if(!made) return;
@@ -60,10 +71,16 @@ function Model({name,count,scene}:{name:keyof typeof SCENES;count:number;scene:R
    gone=true;
    scene.current?.dispose();
    scene.current=null;
+   setReady(false);
   };
- },[name,scene]);
+ },[name,scene,flat]);
+ // Have the next picture waiting, so a tap shows it at once.
+ useEffect(()=>{
+  if(flat) new window.Image().src=`/board/${name}/flat/${(count+1)%16}.webp`;
+ },[name,count,flat]);
  // The board leans towards the pointer, but only once it is close.
  useEffect(()=>{
+  if(flat) return;
   const button=stage.current!.parentElement!, hero=button.closest("section")!;
   const still=matchMedia("(prefers-reduced-motion:reduce)");
   const clamp=(v:number)=>Math.max(-1,Math.min(1,v));
@@ -86,14 +103,17 @@ function Model({name,count,scene}:{name:keyof typeof SCENES;count:number;scene:R
    hero.removeEventListener("pointermove",lean);
    hero.removeEventListener("pointerleave",rest);
   };
- },[scene]);
+ },[scene,flat]);
  useEffect(()=>{
   latest.current=count;
   scene.current?.setCount(count);
  },[count,scene]);
 
  return <>
-  {!ready&&<Image src={`/board/${name}/${count}.webp`} alt="" width={1400} height={name==="matte"?1158:854} priority/>}
+  {!ready&&<picture>
+   <source media={FLAT} srcSet={`/board/${name}/flat/${count}.webp`}/>
+   <img src={`/board/${name}/${count}.webp`} alt="" fetchPriority="high"/>
+  </picture>}
   <span ref={stage} className={ready?"stage ready":"stage"} aria-hidden="true"/>
  </>
 }
