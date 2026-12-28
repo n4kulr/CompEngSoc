@@ -6,7 +6,6 @@ import "./globals.css";
 import "./site.css";
 import Nav from "@/components/ui/Nav";
 import SiteFooter from "@/components/ui/SiteFooter";
-import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 
 import { DuotoneDefs } from "@/components/ui/DuotoneDefs";
 
@@ -70,11 +69,9 @@ export default function RootLayout({
           
           {/* Off-DOM SVG duotone filter defs referenced by .duotone-* utilities. */}
           <DuotoneDefs />
-          <SmoothScrollProvider>
-            <Nav />
-            {children}
-            <SiteFooter />
-          </SmoothScrollProvider>
+          <Nav />
+          {children}
+          <SiteFooter />
         </body>
       </html>
     </ViewTransitions>
