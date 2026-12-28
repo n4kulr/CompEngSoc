@@ -18,8 +18,13 @@ export default function Board({count}:{count:number}){
  {[0,1,2,3].map(i=><path key={i} d={"M25 "+(181+i*10)+"h"+(105-7*i)+"l31 35H225"}/>)}
  <path d="M200 92v44l56 56v12 M280 92v73l-5 9v30 M360 92v40l-59 62v10 M440 92l-36 43h-51l-32 40v29"/>
  {[0,1,2].map(i=><path key={i} d={"M"+(335+i*20)+" 270v"+(55-i*10)+"H"+(432-i*6)+"l37 -36h95"}/>)}
+ <path d="M399 212h74l24 -24v-26 M399 224h84l24 -24v-38"/>
  </g>
- <text x="137" y="98">Q</text><text x="518" y="108">OUT</text>
+ <text x="137" y="98">Q</text>
+ <rect x="486" y="64" width="190" height="100" rx="8" fill="#362842"/>
+ <rect x="483" y="58" width="190" height="100" rx="8" fill="#241a2c" stroke="#cfbfd4" strokeWidth="2"/>
+ <rect x="493" y="68" width="170" height="80" rx="3" fill="#0d0a11" stroke="#4b3a57"/>
+ <text x="578" y="118" textAnchor="middle" fontSize="29" fill="#f6f1e9" xmlSpace="preserve">{count.toString(2).padStart(4,"0")} = <tspan fill="#ffe15a">{count}</tspan></text>
  {[8,4,2,1].map((bit,i)=>{
  const lit=!!(bit&count);
  return <g key={bit} transform={"translate("+(200+i*80)+" 94)"}>
