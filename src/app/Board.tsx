@@ -1,48 +1,49 @@
-const pins=Array.from({length:8},(_,i)=>i);
+"use client";
+import {useEffect,useRef,useState,type PointerEvent} from "react";
+import Image from "next/image";
+import type {BoardScene} from "./board-scene";
 
-export default function Board({count}:{count:number}){
- return <svg viewBox="0 0 880 475" aria-hidden="true">
- <defs>
- <pattern id="vias" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#fff" opacity=".13"/></pattern>
- <linearGradient id="mask" x2=".9" y2="1"><stop stopColor="#a576ba"/><stop offset="1" stopColor="#865b9d"/></linearGradient>
- <radialGradient id="light"><stop stopColor="#fff393"/><stop offset="1" stopColor="#ffda29"/></radialGradient>
- </defs>
- <g transform="matrix(.97 -.16 .29 .81 64 138)" fontFamily="var(--font-jetbrains-mono),monospace" fontSize="15" fontWeight="bold" fill="#33213f">
- <rect y="11" width="700" height="366" rx="20" fill="#362842" stroke="#bca0cd" strokeWidth="2"/>
- <rect width="700" height="366" rx="20" fill="#b58dcc" stroke="#eed6ff" strokeWidth="3"/>
- <rect x="10" y="10" width="680" height="346" rx="14" fill="url(#mask)" stroke="#543569" strokeWidth="1.5"/>
- <rect x="12" y="12" width="676" height="342" rx="14" fill="url(#vias)"/>
- {[32,668].flatMap(x=>[32,334].map(y=><g key={x+"-"+y}><circle cx={x} cy={y} r="12" stroke="#dfbeef" strokeWidth="3"/><circle cx={x} cy={y} r="6" fill="#130f19"/></g>))}
- <text x="60" y="38">COMPENGSOC</text><text x="518" y="38">4-BIT COUNTER</text>
- <g stroke="#55345f" opacity=".74" fill="none" strokeWidth="4" strokeLinejoin="round">
- {[0,1,2,3].map(i=><path key={i} d={"M25 "+(181+i*10)+"h"+(105-7*i)+"l31 35H225"}/>)}
- <path d="M200 92v44l56 56v12 M280 92v73l-5 9v30 M360 92v40l-59 62v10 M440 92l-36 43h-51l-32 40v29"/>
- {[0,1,2].map(i=><path key={i} d={"M"+(335+i*20)+" 270v"+(55-i*10)+"H"+(432-i*6)+"l37 -36h95"}/>)}
- <path d="M399 212h74l24 -24v-26 M399 224h84l24 -24v-38"/>
- </g>
- <text x="137" y="98">Q</text>
- <rect x="486" y="64" width="190" height="100" rx="8" fill="#362842"/>
- <rect x="483" y="58" width="190" height="100" rx="8" fill="#241a2c" stroke="#cfbfd4" strokeWidth="2"/>
- <rect x="493" y="68" width="170" height="80" rx="3" fill="#0d0a11" stroke="#4b3a57"/>
- <text x="578" y="118" textAnchor="middle" fontSize="29" fill="#f6f1e9" xmlSpace="preserve">{count.toString(2).padStart(4,"0")} = <tspan fill="#ffe15a">{count}</tspan></text>
- {[8,4,2,1].map((bit,i)=>{
- const lit=!!(bit&count);
- return <g key={bit} transform={"translate("+(200+i*80)+" 94)"}>
- <text y="-44" textAnchor="middle">{bit}</text>
- <circle cy="7" r="32" fill="#301b3c"/>
- <circle r="31" fill={lit?"url(#light)":"#75627e"} stroke="#392044" strokeWidth="3"/>
- <circle r="23" fill="none" stroke="#271533" opacity=".42"/>
- <path d="M-20 -5Q-17 -18 -4 -20" fill="none" stroke="white" opacity=".64" strokeWidth="5" strokeLinecap="round"/>
- </g>})}
- {pins.map(i=><rect key={i} x={238+20*i} y="188" width="10" height="96" fill="#d6c6df" stroke="#271832"/>)}
- <rect x="222" y="206" width="180" height="66" rx="4" fill="#211627"/>
- <rect x="219" y="199" width="180" height="65" rx="4" fill="#322937" stroke="#cfbfd4"/>
- <circle cx="233" cy="250" r="4" fill="#151019"/>
- <text x="246" y="240" fill="#e5d9e8" fontSize="20">74HC161</text><text x="221" y="305">U1</text>
- <rect x="522" y="209" width="76" height="76" fill="#c7bdca" stroke="#48374c" strokeWidth="4"/>
- <circle cx="560" cy="250" r="26" fill="#261b2c"/>
- <circle className="switch" cx="560" cy="242" r="25" fill="#514358" stroke="#a494ab"/>
- <text x="545" y="310">CLK</text>
- <rect x="60" y="280" width="78" height="33" stroke="#4b3056" fill="#99778e" fillOpacity=".48"/>
- </g></svg>
+// A picture of the board shows straight away and stays if WebGL is missing. There
+// is one per count, so the counter works either way.
+export default function Board({count,onPulse}:{count:number;onPulse:()=>void}){
+ const stage=useRef<HTMLSpanElement>(null);
+ const scene=useRef<BoardScene>(null);
+ const latest=useRef(count);
+ const [ready,setReady]=useState(false);
+
+ useEffect(()=>{
+  let gone=false;
+  import("./board-scene").then(m=>gone?null:m.createBoardScene(stage.current!,latest.current)).then(made=>{
+   if(!made) return;
+   if(gone) return made.dispose();
+   scene.current=made;
+   made.setCount(latest.current);
+   setReady(true);
+  }).catch(error=>console.warn("3D board unavailable",error));
+  return ()=>{
+   gone=true;
+   scene.current?.dispose();
+   scene.current=null;
+  };
+ },[]);
+ useEffect(()=>{
+  latest.current=count;
+  scene.current?.setCount(count);
+ },[count]);
+
+ function lean(e:PointerEvent<HTMLButtonElement>){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const box=e.currentTarget.getBoundingClientRect();
+  const at=(v:number)=>Math.max(-1,Math.min(1,v*2-1));
+  scene.current?.lean(at((e.clientX-box.left)/box.width),-at((e.clientY-box.top)/box.height));
+ }
+ function rest(){
+  scene.current?.lean(0,0);
+  scene.current?.hold(false);
+ }
+ return <button className="pcb" aria-label="Pulse the counter clock" onClick={onPulse} onPointerMove={lean}
+  onPointerDown={()=>scene.current?.hold(true)} onPointerUp={()=>scene.current?.hold(false)} onPointerLeave={rest} onPointerCancel={rest}>
+  {!ready&&<Image src={`/board/${count}.webp`} alt="" width={1400} height={854} priority/>}
+  <span ref={stage} className={ready?"stage ready":"stage"} aria-hidden="true"/>
+ </button>
 }

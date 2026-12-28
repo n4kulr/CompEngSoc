@@ -55,11 +55,9 @@
 .lens [stroke-dasharray]{display:none}
 .stream{transition:transform .45s var(--ease-out)}
 .stream.wrapAround{transition:none}
-.pcb{width:100%;display:block;cursor:pointer;border-radius:12px}
-.pcb svg{width:100%;height:auto;overflow:visible}
-.pcb .switch{transition:transform .1s}
-.pcb:active .switch{transform:translateY(6px)}.pcb:hover .switch{fill:#735d81}
-.pcb .cap{transition:fill .15s}
+.pcb{position:relative;display:block;width:100%;aspect-ratio:880/475;cursor:pointer;border-radius:12px}
+.pcb img,.stage{position:absolute;left:-12%;top:-20%;width:124%;height:140%;max-width:none;pointer-events:none}
+.stage{opacity:0;font-family:var(--font-jetbrains-mono),monospace}.stage.ready{opacity:1}.stage canvas{display:block;width:100%;height:100%}
 
 /* Page header */
 .pageHead{padding-block:clamp(32px,4.4vw,64px) clamp(40px,5vw,72px)}

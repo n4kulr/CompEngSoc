@@ -19,7 +19,7 @@ export default function Counter({discord}:{discord:string}){
     </div>
    </div>
    <div>
-    <button className="pcb" aria-label="Pulse the counter clock" onClick={()=>setCount(n=>(n+1)%16)}><Board count={count}/></button>
+    <Board count={count} onPulse={()=>setCount(n=>(n+1)%16)}/>
     <output className="sr-only">{count.toString(2).padStart(4,"0")} = {count}</output>
    </div>
   </div>
