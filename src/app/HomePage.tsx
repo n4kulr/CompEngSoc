@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Counter from "./Counter";
 import EventTiles from "@/components/modules/EventTiles";
-import PhotoWall from "@/components/modules/PhotoWall";
 import Photo from "@/components/ui/Photo";
 import PostCard from "@/components/modules/PostCard";
 import {isUpcoming} from "@/lib/dates";
@@ -14,7 +13,17 @@ export default async function HomePage({debug=false}:{debug?:boolean}){
  const instagram=social("instagram") || "https://www.instagram.com/unswcompengsoc/";
  return <main>
   <Counter discord={discord} debug={debug}/>
-  <PhotoWall/>
+
+  <section className="band life"><div className="wrap">
+   <div>
+    <Photo name="workshop-demo" widths={[640,1280,2000]} sizes="(max-width:600px) 90vw, 700px" alt="Students gathered around a small motor as one of them explains how to wire it"/>
+    <h2>Workshops</h2>
+   </div>
+   <div>
+    <Photo name="catan" widths={[640,1280,2000]} sizes="(max-width:600px) 90vw, 640px" alt="Four students mid-game over a Catan board"/>
+    <h2>Socials</h2>
+   </div>
+  </div></section>
 
   {events.length>0 && <section className="band paper"><div className="wrap">
    <div className="headRow"><h2>{events.some(e=>isUpcoming(e.startDateTime))?"Events":"Recent events"}</h2><Link className="more" href="/events">All events</Link></div>
