@@ -56,9 +56,20 @@
 .stream{transition:transform .45s var(--ease-out)}
 .stream.wrapAround{transition:none}
 .pcb{position:relative;display:block;width:100%;aspect-ratio:880/475;cursor:pointer;border-radius:12px}
+.pcb svg{width:100%;height:auto;overflow:visible}
+.pcb .switch{transition:transform .1s}
+.pcb:active .switch{transform:translateY(6px)}.pcb:hover .switch{fill:#735d81}
 .pcb img,.stage{position:absolute;left:-12%;top:-45%;width:124%;height:190%;max-width:none;pointer-events:none}
+.pcb.glossy img,.pcb.glossy .stage{top:-20%;height:140%}
 .pcb img{transform:perspective(1400px) var(--lean,rotate(0));transition:transform .25s var(--ease-out)}
 .stage{opacity:0;font-family:var(--font-jetbrains-mono),monospace}.stage.ready{opacity:1}.stage canvas{display:block;width:100%;height:100%}
+
+/* Temporary: lets the team compare the three boards */
+.boardPick{position:fixed;z-index:30;right:20px;bottom:20px;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;border-radius:12px;background:#f6f1e9;color:#151418;font-weight:600;box-shadow:0 6px 24px #0006}
+.boardPick span{margin-right:8px}
+.boardPick button{width:44px;height:44px;border-radius:8px;cursor:pointer}
+.boardPick button:hover{background:#0001}
+.boardPick button[aria-pressed=true]{background:#551081;color:#f6f1e9}
 
 /* Page header */
 .pageHead{padding-block:clamp(32px,4.4vw,64px) clamp(40px,5vw,72px)}
